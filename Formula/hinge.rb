@@ -1,7 +1,6 @@
 class Hinge < Formula
   desc "Unofficial, read-only command-line client for your own Hinge account"
   homepage "https://github.com/ifthenelse/hinge-cli"
-  version "0.2.11"
   license "MIT"
 
   on_macos do
@@ -16,9 +15,16 @@ class Hinge < Formula
   end
 
   on_linux do
+    # No arm64 Linux build is published. The arm block reuses the x86_64 archive only so the
+    # formula loads there, and depends_on stops the install with a clear message.
     on_intel do
       url "https://github.com/ifthenelse/hinge-cli/releases/download/v0.2.11/hinge-x86_64-unknown-linux-gnu.tar.gz"
       sha256 "de99d413054c749f47082aa4674adb077cf50d9daacf71601d1c1e3fd1153635"
+    end
+    on_arm do
+      url "https://github.com/ifthenelse/hinge-cli/releases/download/v0.2.11/hinge-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "de99d413054c749f47082aa4674adb077cf50d9daacf71601d1c1e3fd1153635"
+      depends_on arch: :x86_64
     end
   end
 
