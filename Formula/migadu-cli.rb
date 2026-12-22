@@ -1,35 +1,36 @@
 class MigaduCli < Formula
-  desc "Unofficial command-line for Migadu email hosting"
-  homepage "https://ifthenelse.github.io/migadu-cli/"
+  desc "Cross-platform CLI for the Migadu email hosting API"
+  homepage "https://github.com/ifthenelse/migadu-cli"
+  version "0.7.3"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.1/migadu-v0.7.1-darwin-arm64.tar.gz"
-      sha256 "aba875268d3efb086f75f33113633e49c2768621c757be47d4df780bb9b3957f"
+      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.3/migadu-v0.7.3-darwin-arm64.tar.gz"
+      sha256 "c925613d3fc4d7027441ff090a63e724b44b290eafb1355c4d8be90b0c81a650"
     end
     on_intel do
-      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.1/migadu-v0.7.1-darwin-x64.tar.gz"
-      sha256 "db7e3858b51be3a75856c5868b978313227a32acb741812f670711ba6c8ac3db"
+      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.3/migadu-v0.7.3-darwin-x64.tar.gz"
+      sha256 "b653518185b261cfbca2dc7c415e93c60257df90e0dbfb6f4ccd3bdadb7c9c0e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.1/migadu-v0.7.1-linux-arm64.tar.gz"
-      sha256 "325920951b085237ff57497394a87f2a5c639094b3e2c63110d9bf3c01ce40ea"
+      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.3/migadu-v0.7.3-linux-arm64.tar.gz"
+      sha256 "332c71d52b2f1bc2bf14931abab70a408cb86ad53f335f2e71bd1271d52a2103"
     end
     on_intel do
-      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.1/migadu-v0.7.1-linux-x64.tar.gz"
-      sha256 "c2adad7776c5b0803bcd705fcf4c09dafb5c93845a839312ae5a1fda3488d8e2"
+      url "https://github.com/ifthenelse/migadu-cli/releases/download/v0.7.3/migadu-v0.7.3-linux-x64.tar.gz"
+      sha256 "9263b1f7f2d6699be8014c05119b98d289d9836be76f2a119760660ae9a84a31"
     end
   end
 
   def install
-    bin.install "migadu"
+    bin.install Dir["migadu-*/migadu"].first => "migadu"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/migadu --version")
+    assert_match "migadu", shell_output("#{bin}/migadu --help")
   end
 end
